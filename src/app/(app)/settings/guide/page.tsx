@@ -38,7 +38,7 @@ export default async function GuidePage() {
         <summary>Your daily reading (Today)</summary>
         <p>Each day has three steps, shown at the top of the screen. Move between them by tapping a step.</p>
         <ol>
-          <li><strong>Before you read:</strong> where the story is, what to watch for, and a BibleProject video when there is one.</li>
+          <li><strong>Before you read:</strong> where the story is, what to watch for, and a BibleProject video when there is one. Tap <strong>Full Devotional</strong> to open BibleProject&rsquo;s complete devotional for the day on Bible.com (or in the Bible App, if it&rsquo;s on your phone).</li>
           <li><strong>Reading:</strong> the day&rsquo;s passages in the NIV. Tap <strong>▶ Listen</strong> to hear them read aloud with the words highlighted as you go.</li>
           <li><strong>Reflections:</strong> the day&rsquo;s three questions, which save to Reflections.</li>
         </ol>

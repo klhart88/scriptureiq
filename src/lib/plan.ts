@@ -98,6 +98,11 @@ export function parseDayParam(raw: string): number | null {
   return Number.isInteger(n) && n >= 1 && n <= TOTAL_DAYS ? n : null;
 }
 
+/** BibleProject's full devotional for a plan day, in their YouVersion plan (day numbers match ours). Linked, never copied, per BibleProject's terms. */
+export function devotionalUrl(day: number) {
+  return `https://www.bible.com/reading-plans/63058-bibleproject-one-story-that-leads-to-jesus/day/${day}`;
+}
+
 export const BIBLEPROJECT_CREDIT =
   "BibleProject is the author and owner of this content. To find more BibleProject resources, visit bibleproject.com.";
 

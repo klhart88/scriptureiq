@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import DayNav, { DayFooter } from "@/components/DayNav";
 import Video from "@/components/Video";
 import { getPlanDay, requireMember } from "@/lib/data";
-import { dateForDay, daySegments, formatDate, parseDayParam, TOTAL_DAYS } from "@/lib/plan";
+import { BIBLEPROJECT_CREDIT, dateForDay, daySegments, devotionalUrl, formatDate, parseDayParam, TOTAL_DAYS } from "@/lib/plan";
 
 export default async function BeforeYouRead({ params }: { params: Promise<{ day: string }> }) {
   const day = parseDayParam((await params).day);
@@ -29,10 +29,13 @@ export default async function BeforeYouRead({ params }: { params: Promise<{ day:
       </div>
 
       <section className="card">
-        <h2>Before you read</h2>
+        <div className="row spread cardhead">
+          <h2>Before you read</h2>
+          <a className="btn secondary small" href={devotionalUrl(day)} target="_blank" rel="noopener noreferrer">Full Devotional ↗</a>
+        </div>
         <p>{d.pre_where}</p>
         <p>{d.pre_watch}</p>
-        {d.video_url && d.video_title && <Video title={d.video_title} url={d.video_url} />}
+        {d.video_url && d.video_title ? <Video title={d.video_title} url={d.video_url} /> : <p className="credit">{BIBLEPROJECT_CREDIT}</p>}
       </section>
 
       <section className="card">

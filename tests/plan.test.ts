@@ -40,3 +40,8 @@ test("spokenLabel announces chapters and verse ranges", async () => {
   assert.equal(spokenLabel("Psalm 119:1–32"), "Psalm 119, verses 1 to 32");
   assert.equal(spokenLabel("1 Samuel 3"), "1 Samuel, chapter 3");
 });
+
+test("devotionalUrl points at the same day in BibleProject's YouVersion plan", async () => {
+  const { devotionalUrl } = await import("../src/lib/plan.ts");
+  assert.equal(devotionalUrl(5), "https://www.bible.com/reading-plans/63058-bibleproject-one-story-that-leads-to-jesus/day/5");
+});

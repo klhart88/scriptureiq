@@ -194,3 +194,5 @@ label { display: block; font-weight: 600; margin-bottom: .3rem; font-size: .92re
 /* Phones: pills share the row by label length so "Retrospective" and "Reflections" fit. */
 @media (max-width: 699px) { .nav { gap: 3px; padding-inline: .3rem; } .nav a { flex: 1 1 auto; max-width: none; padding-inline: .25rem; font-size: .66rem; letter-spacing: -.01em; } }
 @media (max-width: 374px) { .nav a { font-size: .6rem; padding-inline: .15rem; } .nav svg { width: 18px; height: 18px; } }
+.cardhead { align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .4rem; }
+.cardhead h2 { margin: 0; }
