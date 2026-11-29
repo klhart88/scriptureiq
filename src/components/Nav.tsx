@@ -16,9 +16,9 @@ const ICONS: Record<string, React.ReactNode> = {
 // Short labels fit six pills on a phone; wider screens show the full names.
 const ITEMS = [
   { href: "/today", icon: "today", short: "Today", full: "Today", match: ["/today", "/day"] },
-  { href: "/notes", icon: "notes", short: "Notes", full: "Study Notes", match: ["/notes"] },
+  { href: "/notes", icon: "notes", short: "Reflections", full: "Reflections", match: ["/notes"] },
   { href: "/groups", icon: "discuss", short: "Discuss", full: "Discuss It", match: ["/groups", "/join"] },
-  { href: "/aggregate", icon: "aggregate", short: "Aggregate", full: "Aggregate", match: ["/aggregate"] },
+  { href: "/retrospective", icon: "aggregate", short: "Retrospective", full: "Retrospective", match: ["/retrospective", "/aggregate"] },
   { href: "/calendar", icon: "calendar", short: "Calendar", full: "Calendar", match: ["/calendar"] },
   { href: "/settings", icon: "settings", short: "Settings", full: "Settings", match: ["/settings"] },
 ];

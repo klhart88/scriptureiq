@@ -40,7 +40,7 @@ export default async function GuidePage() {
         <ol>
           <li><strong>Before you read:</strong> where the story is, what to watch for, and a BibleProject video when there is one.</li>
           <li><strong>Reading:</strong> the day&rsquo;s passages in the NIV. Tap <strong>▶ Listen</strong> to hear them read aloud with the words highlighted as you go.</li>
-          <li><strong>Reflections:</strong> the day&rsquo;s three questions, which save to your Study Notes.</li>
+          <li><strong>Reflections:</strong> the day&rsquo;s three questions, which save to Reflections.</li>
         </ol>
         <p>The bar above the reading shows your progress:</p>
         <ul>
@@ -52,11 +52,11 @@ export default async function GuidePage() {
       </details>
 
       <details className="card">
-        <summary>Study Notes</summary>
+        <summary>Reflections</summary>
         <ul>
           <li>Each day loads three questions: <strong>Observe</strong>, <strong>Connect</strong> and <strong>Respond</strong>. Type your answers; they save automatically.</li>
           <li>Use <strong>Add my own question</strong> for anything else you want to explore. Reorder questions with the arrows, or remove them with ✕.</li>
-          <li>Browse past notes by day or by book from the Study Notes tab.</li>
+          <li>Browse past notes by day or by book from the Reflections tab.</li>
           <li>Your notes are private. Only you can see them.</li>
         </ul>
       </details>
@@ -67,13 +67,13 @@ export default async function GuidePage() {
           <li><strong>Join a group</strong> by opening the invite link someone sent you, then tapping Join group.</li>
           <li><strong>Start a group</strong> from Discuss It, then copy its invite link and send it to people you want in it.</li>
           <li>Each plan day has its own thread. Open <strong>Today&rsquo;s thread</strong>, or any recent conversation, and post a reply. You can edit or delete your own posts.</li>
-          <li><strong>Share a copy</strong> of a note answer from Study Notes to post it in a group. Your private note stays private; the answer then shows &ldquo;✓ Shared with&rdquo; the group and the date.</li>
+          <li><strong>Share a copy</strong> of a note answer from Reflections to post it in a group. Your private note stays private; the answer then shows &ldquo;✓ Shared with&rdquo; the group and the date.</li>
           <li>Group owners can make a new invite link (current members stay), remove members, or delete the group.</li>
         </ul>
       </details>
 
       <details className="card">
-        <summary>Study Aggregate (optional)</summary>
+        <summary>Retrospective (optional)</summary>
         <p>
           Ask questions about your own notes, such as &ldquo;What have I learned about God&rsquo;s mercy?&rdquo; Claude reads only what you&rsquo;ve
           written and drafts an answer in your own voice, with links to the days it drew from. The more notes you write, the
@@ -81,8 +81,8 @@ export default async function GuidePage() {
         </p>
         <ol>
           <li>It uses your own Anthropic account, so you control it and pay Anthropic directly, typically a few cents a question. At <strong>console.anthropic.com</strong>, create an API key and set a monthly spending limit.</li>
-          <li>In <Link href="/settings#aggregate">Settings → Study Aggregate</Link>, paste the key and tap <strong>Save and test</strong>. The key is saved only on that device, so add it on each phone or computer you use.</li>
-          <li>On the Aggregate tab, type a question and tap <strong>Ask</strong>, or tap <strong>🎤 Speak</strong>, say your question, and tap <strong>Stop and ask</strong>. Speak works in Chrome, Edge and Safari.</li>
+          <li>In <Link href="/settings#retrospective">Settings → Retrospective</Link>, paste the key and tap <strong>Save and test</strong>. The key is saved only on that device, so add it on each phone or computer you use.</li>
+          <li>On the Retrospective tab, type a question and tap <strong>Ask</strong>, or tap <strong>🎤 Speak</strong>, say your question, and tap <strong>Stop and ask</strong>. Speak works in Chrome, Edge and Safari.</li>
         </ol>
         <p className="small muted">Speak in a quiet place: background noise can add stray words. Your past questions are saved privately, and you can delete any of them.</p>
       </details>
@@ -115,7 +115,7 @@ export default async function GuidePage() {
           <dd>The group owner may have made a new link. Ask them for the current one.</dd>
           <dt>A page says &ldquo;Something didn&rsquo;t load.&rdquo;</dt>
           <dd>Tap Reload page. This can happen right after ScriptureIQ is updated.</dd>
-          <dt>Study Aggregate shows a key or credit message.</dt>
+          <dt>Retrospective shows a key or credit message.</dt>
           <dd>Follow what it says: check your key in Settings, or add credits or raise your limit in the Anthropic Console.</dd>
           <dt>There&rsquo;s no Speak button, or the microphone is blocked.</dt>
           <dd>Use Chrome, Edge or Safari (Firefox doesn&rsquo;t support it), and allow the microphone for this site in your browser settings.</dd>
@@ -124,7 +124,7 @@ export default async function GuidePage() {
 
       <details className="card">
         <summary>Your privacy</summary>
-        <p>Your notes, reading progress and Study Aggregate answers are private to your account. Only what you post or share in a group is seen, and only by that group. Your Anthropic key never leaves your device except to go to Anthropic.</p>
+        <p>Your notes, reading progress and Retrospective answers are private to your account. Only what you post or share in a group is seen, and only by that group. Your Anthropic key never leaves your device except to go to Anthropic.</p>
       </details>
 
       <p className="small muted">Reading plan, videos and links: BibleProject, <em>One Story That Leads to Jesus</em>. BibleProject is the author and owner of this content.</p>

@@ -7,7 +7,7 @@ import type { ToolResult } from "@/lib/aggregate-agent";
 type NoteRow = { day: number; reading: string; kind: string; question: string; answer: string };
 
 /**
- * Note lookups for Study Aggregate. Runs as the signed-in member, so row-level security returns only
+ * Note lookups for Retrospective. Runs as the signed-in member, so row-level security returns only
  * their own notes. (No API key ever reaches this server: Claude is called from the member's device.)
  */
 export async function noteTool(name: string, input: Record<string, unknown>): Promise<ToolResult> {
@@ -46,12 +46,12 @@ export async function saveAsk(question: string, answer: string, cited: number[])
   const days = cited.filter((d) => Number.isInteger(d) && d >= 1 && d <= 358).slice(0, 60);
   const { error } = await supabase.from("aggregate_asks").insert({ question: q, answer: answer.slice(0, 8000), cited_days: days });
   if (error) return { error: "Your answer couldn't be saved." };
-  revalidatePath("/aggregate");
+  revalidatePath("/retrospective");
   return {};
 }
 
 export async function deleteAsk(id: string) {
   const supabase = await createClient();
   await supabase.from("aggregate_asks").delete().eq("id", id);
-  revalidatePath("/aggregate");
+  revalidatePath("/retrospective");
 }

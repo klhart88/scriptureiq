@@ -32,3 +32,11 @@ test("dates", () => {
   assert.equal(dayForDate("2026-01-01", new Date(2027, 5, 1)), 358);
   assert.equal(dateForDay("2026-01-01", 358), "2026-12-24");
 });
+
+test("spokenLabel announces chapters and verse ranges", async () => {
+  const { spokenLabel } = await import("../src/lib/plan.ts");
+  assert.equal(spokenLabel("Genesis 17"), "Genesis, chapter 17");
+  assert.equal(spokenLabel("Psalm 2"), "Psalm 2");
+  assert.equal(spokenLabel("Psalm 119:1–32"), "Psalm 119, verses 1 to 32");
+  assert.equal(spokenLabel("1 Samuel 3"), "1 Samuel, chapter 3");
+});

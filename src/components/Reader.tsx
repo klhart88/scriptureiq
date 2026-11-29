@@ -1,10 +1,11 @@
 "use client";
 
+import { spokenLabel } from "@/lib/plan";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { saveProgress, type SegmentProgress } from "@/app/(app)/day/[day]/read/actions";
 import { loadVoicePrefs, pickVoice } from "@/lib/voice";
 
-type Block = { html: string; text: string };
+type Block = { html: string; text: string; heading?: string };
 type PassageView = { label: string; blocks: Block[] | null; error?: string; externalUrl: string };
 type Pos = { segment: number; block: number };
 /** Paragraphs credited as read, per segment. */
@@ -148,11 +149,20 @@ export default function Reader({ header, intro, day, passages, saved, position, 
     if (!block) { const n = step(p, 1); if (n) speakFrom(n); else stop(); return; }
     moveHere(p);
     els.current.get(key(p))?.scrollIntoView({ block: "center", behavior: "smooth" });
-    const u = new SpeechSynthesisUtterance(block.text);
+    // Announce each new chapter ("Genesis, chapter 17") and any section title before the paragraph.
+    const parts: string[] = [];
+    if (p.block === 0) parts.push(spokenLabel(passages[p.segment].label));
+    if (block.heading) parts.push(block.heading);
+    parts.push(block.text);
     const prefs = loadVoicePrefs();
     const voice = pickVoice(window.speechSynthesis.getVoices(), prefs);
-    if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = "en-US";
-    u.rate = prefs.rate;
+    const utterances = parts.map((t) => {
+      const u = new SpeechSynthesisUtterance(t);
+      if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = "en-US";
+      u.rate = prefs.rate;
+      return u;
+    });
+    const u = utterances[utterances.length - 1];
     u.onend = () => {
       if (!playingRef.current) return;
       credit(p);
@@ -160,7 +170,7 @@ export default function Reader({ header, intro, day, passages, saved, position, 
       if (n) speakFrom(n); else stop();
     };
     window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
+    utterances.forEach((x) => window.speechSynthesis.speak(x));
   };
 
   const play = () => { playingRef.current = true; setPlaying(true); speakFrom(hereRef.current); };
@@ -235,8 +245,10 @@ export default function Reader({ header, intro, day, passages, saved, position, 
                   data-block={j}
                   ref={(el) => { if (el) els.current.set(`${i}:${j}`, el); else els.current.delete(`${i}:${j}`); }}
                   className={`block${playing && here.segment === i && here.block === j ? " active" : ""}`}
-                  dangerouslySetInnerHTML={{ __html: b.html }}
-                />
+                >
+                  {b.heading && <h3 className="sechead">{b.heading}</h3>}
+                  <div dangerouslySetInnerHTML={{ __html: b.html }} />
+                </div>
               ))}
             </div>
           ) : (

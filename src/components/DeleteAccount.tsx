@@ -21,7 +21,7 @@ export default function DeleteAccount() {
         <form action={action} onSubmit={() => { try { saveAiKey(null); localStorage.removeItem("siq.voice"); } catch {} }}>
           <p className="small">This can&rsquo;t be undone. It permanently deletes:</p>
           <ul className="small">
-            <li>your study notes, reading progress and Study Aggregate answers;</li>
+            <li>your reflections, reading progress and Retrospective answers;</li>
             <li>your posts in Discuss It groups, and your membership in them;</li>
             <li>your sign-in, so this email address will need to sign up again to use ScriptureIQ.</li>
           </ul>

@@ -29,7 +29,7 @@ export default async function NotesIndex({ searchParams }: { searchParams: Promi
 
   return (
     <article>
-      <h1>My Study Notes</h1>
+      <h1>Reflections</h1>
       <p className="muted small">Private to you. Each day&rsquo;s entry starts with its three reflection questions.</p>
       <div className="tabs">
         <Link href="/notes" aria-current={view === "day" ? "page" : undefined}>By day</Link>

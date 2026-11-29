@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import { DEFAULT_MODEL, MODELS, testKey } from "@/lib/aggregate-agent";
 import { loadAiKey, looksLikeKey, maskKey, saveAiKey, subscribeAiKey } from "@/lib/aiKey";
 
-/** Optional: the member's own Anthropic key for Study Aggregate, kept only on this device. */
+/** Optional: the member's own Anthropic key for Retrospective, kept only on this device. */
 export default function AiKeySettings() {
   const ai = useSyncExternalStore(subscribeAiKey, loadAiKey, () => null);
   const [key, setKey] = useState("");
@@ -27,10 +27,10 @@ export default function AiKeySettings() {
   }
 
   return (
-    <form id="aggregate" className="card" onSubmit={save}>
-      <h2>Study Aggregate (optional)</h2>
+    <form id="retrospective" className="card" onSubmit={save}>
+      <h2>Retrospective (optional)</h2>
       <p className="muted small">
-        Study Aggregate uses Claude with an API key from your own Anthropic account, so you control it and pay Anthropic
+        Retrospective uses Claude with an API key from your own Anthropic account, so you control it and pay Anthropic
         directly (typically a few cents a question). Your key is saved only in this browser and sent only to Anthropic, never
         to ScriptureIQ. Add it on each device you want to use. To get a key, sign in at console.anthropic.com, create an API
         key, and set a monthly spending limit there.

@@ -1,5 +1,5 @@
 /**
- * Study Aggregate's ask-and-answer loop. Runs in the member's browser with THEIR Anthropic key:
+ * Retrospective's ask-and-answer loop. Runs in the member's browser with THEIR Anthropic key:
  * the key goes only from this device to Anthropic. Note searches go through ScriptureIQ's server,
  * which row-level security limits to the member's own notes.
  */
@@ -40,7 +40,7 @@ export const TOOLS = [
 ];
 
 export function buildSystem(name: string, o: Overview) {
-  return `You are Study Aggregate in ScriptureIQ, a companion to BibleProject's reading plan "One Story That Leads to Jesus" (358 days, NIV).
+  return `You are Retrospective in ScriptureIQ, a companion to BibleProject's reading plan "One Story That Leads to Jesus" (358 days, NIV).
 You help ${name || "the member"} look back over their OWN reflection notes. Use the tools to search their notes; they hold nothing else.
 
 What they have written so far: ${o.answered} answered reflections across ${o.days} plan days${o.first_day ? ` (Days ${o.first_day}-${o.last_day}; ${o.books})` : ""}.
@@ -133,7 +133,7 @@ export async function testKey(key: string, model: string, fetchImpl: typeof fetc
   }
 }
 
-/** Days cited as [Day 12] in a Study Aggregate answer, in order, without repeats. */
+/** Days cited as [Day 12] in a Retrospective answer, in order, without repeats. */
 export function citedDays(text: string): number[] {
   const out: number[] = [];
   for (const m of text.matchAll(/\[Day (\d{1,3})\]/g)) {

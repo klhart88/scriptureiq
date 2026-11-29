@@ -100,3 +100,12 @@ export function parseDayParam(raw: string): number | null {
 
 export const BIBLEPROJECT_CREDIT =
   "BibleProject is the author and owner of this content. To find more BibleProject resources, visit bibleproject.com.";
+
+/** How a passage label is read aloud: "Genesis 17" → "Genesis, chapter 17"; "Psalm 119:1–32" → "Psalm 119, verses 1 to 32". */
+export function spokenLabel(label: string) {
+  const m = label.match(/^(.*?)\s+(\d+)(?::(\d+)[–-](\d+))?$/);
+  if (!m) return label;
+  const [, book, ch, v1, v2] = m;
+  if (/^psalms?$/i.test(book)) return v1 ? `Psalm ${ch}, verses ${v1} to ${v2}` : `Psalm ${ch}`;
+  return v1 ? `${book}, chapter ${ch}, verses ${v1} to ${v2}` : `${book}, chapter ${ch}`;
+}

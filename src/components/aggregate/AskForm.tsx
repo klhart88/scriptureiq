@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { buildSystem, runAgent, type Overview } from "@/lib/aggregate-agent";
 import { loadAiKey, subscribeAiKey } from "@/lib/aiKey";
 import { newRecognizer, speechError, speechSupported, transcriptOf, type Recognizer } from "@/lib/speech";
-import { noteTool, saveAsk } from "@/app/(app)/aggregate/actions";
+import { noteTool, saveAsk } from "@/app/(app)/retrospective/actions";
 
 const SUGGESTIONS = [
   "What themes keep coming up in my notes?",
@@ -35,10 +35,10 @@ export default function AskForm({ overview, name }: { overview: Overview; name: 
       <div className="card">
         <h3>Optional: use your own Anthropic account</h3>
         <p className="muted">
-          Study Aggregate runs on Claude, using an Anthropic API key from your own account. You pay Anthropic directly for
+          Retrospective runs on Claude, using an Anthropic API key from your own account. You pay Anthropic directly for
           what you use, typically a few cents a question. Your key is saved only on this device.
         </p>
-        <Link className="btn" href="/settings#aggregate">Set up in Settings</Link>
+        <Link className="btn" href="/settings#retrospective">Set up in Settings</Link>
       </div>
     );
   }

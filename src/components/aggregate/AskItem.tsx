@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { answerParts } from "@/lib/aggregate-agent";
-import { deleteAsk } from "@/app/(app)/aggregate/actions";
+import { deleteAsk } from "@/app/(app)/retrospective/actions";
 import ConfirmButton from "@/components/talk/ConfirmButton";
 import LocalTime from "@/components/LocalTime";
 

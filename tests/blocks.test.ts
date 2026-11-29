@@ -38,3 +38,12 @@ test("plain text: line breaks become blocks", () => {
   const b = toBlocks("In the beginning God created the heavens and the earth.\nNow the earth was formless and empty.");
   assert.equal(b.length, 2);
 });
+
+test("section headings attach to the next paragraph; cross-references are dropped", async () => {
+  const { toBlocks } = await import("../src/lib/blocks.ts");
+  const b = toBlocks(`<div class="s1"><span class="heading">Abram Is Named Abraham</span></div><div class="r">(Ro 4:9)</div><div class="p"><span class="yv-vlbl">1</span>When Abram was ninety-nine</div><div class="p">Then</div>`);
+  assert.equal(b.length, 2);
+  assert.equal(b[0].heading, "Abram Is Named Abraham");
+  assert.equal(b[0].text, "When Abram was ninety-nine");
+  assert.equal(b[1].heading, undefined);
+});

@@ -20,7 +20,7 @@ export default async function NoteEntryPage({ params }: { params: Promise<{ day:
     <article>
       <div className="dayhead"><DayNav day={day} step="reflections" /></div>
       <div className="eyebrow">
-        <Link href="/notes">My Study Notes</Link> · Day {day}
+        <Link href="/notes">Reflections</Link> · Day {day}
         {profile.start_date && <> · {formatDate(dateForDay(profile.start_date, day))}</>}
       </div>
       <h1>{d.reading}</h1>
