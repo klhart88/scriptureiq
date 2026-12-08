@@ -97,7 +97,7 @@ export default async function GuidePage() {
         <ul>
           <li><strong>Your name</strong> is what group members see.</li>
           <li><strong>Plan start date</strong> sets which day is today.</li>
-          <li><strong>Read-aloud voice</strong>: pick a voice and speed, and tap Preview. Voices come from your device; the Google, Natural, Enhanced or Premium ones sound most natural. On iPhone or Mac you can download more in system settings (Accessibility → Spoken Content).</li>
+          <li><strong>Read-aloud voice</strong>: pick a voice and speed, and tap Preview. Voices come from your device; the Google, Natural, Enhanced or Premium ones sound most natural. On iPhone or Mac you can download more in system settings (Accessibility → Read &amp; Speak → Voices; called Spoken Content before iOS 26). After downloading, close and reopen ScriptureIQ.</li>
           <li><strong>Change password</strong>, <strong>Sign out</strong>, and <strong>Delete my account</strong>, which permanently removes your account and everything in it.</li>
         </ul>
       </details>

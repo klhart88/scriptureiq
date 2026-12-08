@@ -25,10 +25,17 @@ export function saveVoicePrefs(p: VoicePrefs) {
   try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* storage unavailable */ }
 }
 
+/** Apple quality tier. iPhone/iPad Safari leaves it out of the name ("Ava") and puts it in the ID (com.apple.voice.premium.en-US.Ava). */
+export function voiceQuality(v: SpeechSynthesisVoice): "Premium" | "Enhanced" | null {
+  const s = `${v.name} ${v.voiceURI}`;
+  return /premium/i.test(s) ? "Premium" : /enhanced/i.test(s) ? "Enhanced" : null;
+}
+
 /** Higher is more natural-sounding. Neural/"Natural"/"Enhanced" voices first, robotic defaults last. */
 export function voiceScore(v: SpeechSynthesisVoice) {
   let s = 0;
-  if (NATURAL.test(v.name)) s += 10;
+  if (NATURAL.test(v.name) || voiceQuality(v)) s += 10;
+  if (voiceQuality(v) === "Premium") s += 1;
   if (GOOD.test(v.name)) s += 4;
   if (/^en[-_]US/i.test(v.lang)) s += 2;
   else if (/^en/i.test(v.lang)) s += 1;
@@ -54,6 +61,13 @@ export function offeredVoices(all: SpeechSynthesisVoice[]) {
 export function pickVoice(all: SpeechSynthesisVoice[], prefs: VoicePrefs) {
   const { voices } = offeredVoices(all);
   return (prefs.voiceURI && voices.find((v) => v.voiceURI === prefs.voiceURI)) || voices[0] || null;
+}
+
+/** Name shown in the voice menu, with the Apple quality tier when the name doesn't already say it. */
+export function voiceLabel(v: SpeechSynthesisVoice) {
+  const name = v.name.replace(/\s*\(.*\)$/, "");
+  const q = voiceQuality(v);
+  return `${name}${q ? ` ${q}` : ""} (${v.lang})`;
 }
 
 export function isNatural(v: SpeechSynthesisVoice) {

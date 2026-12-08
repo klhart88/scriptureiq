@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { englishVoices, loadVoicePrefs, offeredVoices, pickVoice, saveVoicePrefs, type VoicePrefs } from "@/lib/voice";
+import { englishVoices, loadVoicePrefs, offeredVoices, pickVoice, saveVoicePrefs, voiceLabel, type VoicePrefs } from "@/lib/voice";
 
 const SAMPLE = "In the beginning God created the heavens and the earth.";
 const RATES = [0.8, 0.9, 1, 1.1, 1.25];
@@ -45,7 +45,7 @@ export default function VoiceSettings() {
       <div className="field">
         <label htmlFor="voice">Voice</label>
         <select id="voice" value={current?.voiceURI ?? ""} onChange={(e) => update({ ...prefs, voiceURI: e.target.value || null })}>
-          {offered.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name.replace(/\s*\(.*\)$/, "")} ({v.lang})</option>)}
+          {offered.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{voiceLabel(v)}</option>)}
         </select>
       </div>
       <div className="field">
@@ -57,7 +57,7 @@ export default function VoiceSettings() {
       <button type="button" className="btn secondary" onClick={preview} disabled={!current}>▶ Preview</button>
       {!allNatural && (
         <p className="small muted" style={{ marginTop: ".75rem", marginBottom: 0 }}>
-          This device has no natural-sounding voices yet, so the best available are listed. On a Mac or iPhone, download one in Settings → Accessibility → Spoken Content → Voices (choose an &ldquo;Enhanced&rdquo; or &ldquo;Premium&rdquo; English voice). On a computer, Chrome includes Google voices and Microsoft Edge includes &ldquo;Natural&rdquo; voices.
+          This device has no natural-sounding voices yet, so the best available are listed. On a Mac or iPhone, download one in Settings → Accessibility → Read &amp; Speak → Voices (choose an &ldquo;Enhanced&rdquo; or &ldquo;Premium&rdquo; English voice; before iOS 26 this was called Spoken Content). On a computer, Chrome includes Google voices and Microsoft Edge includes &ldquo;Natural&rdquo; voices.
         </p>
       )}
     </section>

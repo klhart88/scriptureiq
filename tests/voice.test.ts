@@ -30,3 +30,27 @@ test("a saved voice that is no longer offered falls back to the best one", () =>
   assert.equal(pickVoice(macChrome, { voiceURI: "Fred", rate: 1 })?.name, "Google US English");
   assert.equal(pickVoice(macChrome, { voiceURI: "Google UK English Male", rate: 1 })?.name, "Google UK English Male");
 });
+
+// iPhone/iPad Safari: plain names; the quality tier is only in the voice ID.
+const iv = (name: string, uri: string) => ({ name, lang: "en-US", voiceURI: uri, default: false, localService: true }) as SpeechSynthesisVoice;
+const iphone = [
+  iv("Samantha", "com.apple.voice.compact.en-US.Samantha"),
+  iv("Ava", "com.apple.voice.compact.en-US.Ava"),
+  iv("Ava", "com.apple.voice.premium.en-US.Ava"),
+  iv("Zoe", "com.apple.voice.enhanced.en-US.Zoe"),
+  iv("Fred", "com.apple.speech.synthesis.voice.Fred"),
+];
+
+test("downloaded Enhanced/Premium voices are offered on iPhone even though their names are plain", () => {
+  const { voices, allNatural } = offeredVoices(iphone);
+  assert.equal(allNatural, true);
+  assert.deepEqual(voices.map((x) => x.voiceURI), ["com.apple.voice.premium.en-US.Ava", "com.apple.voice.enhanced.en-US.Zoe"]);
+  assert.equal(pickVoice(iphone, { voiceURI: null, rate: 1 })?.voiceURI, "com.apple.voice.premium.en-US.Ava");
+});
+
+test("menu labels show the Apple quality tier", async () => {
+  const { voiceLabel } = await import("../src/lib/voice.ts");
+  assert.equal(voiceLabel(iphone[2]), "Ava Premium (en-US)");
+  assert.equal(voiceLabel(v("Ava (Enhanced)", "en-US")), "Ava Enhanced (en-US)");
+  assert.equal(voiceLabel(macChrome[0]), "Google US English (en-US)");
+});
