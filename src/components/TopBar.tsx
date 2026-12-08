@@ -8,7 +8,7 @@ export default function TopBar() {
   if (usePathname() === "/home") return null;
   return (
     <header className="topbar">
-      <Link href="/home" className="brand">ScriptureIQ</Link>
+      <Link href="/home" className="brand">Scripture<span className="siq-word-iq">IQ</span></Link>
     </header>
   );
 }

@@ -43,21 +43,21 @@ export default function Landing({ startDate, completed }: { startDate: string; c
       <div className="landing-brand">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/icons/icon.svg" alt="" width={32} height={32} />
-        <span>ScriptureIQ</span>
+        <span>Scripture<span className="siq-word-iq">IQ</span></span>
       </div>
 
       <div className="landing-plan">
         <div className="eyebrow">Study plan</div>
         <h1>Know Him More</h1>
-        <p className="muted small">Reading plan: <em>One Story That Leads to Jesus</em> · BibleProject</p>
+        <p className="muted small"><strong>Reading plan:</strong> <em>One Story That Leads to Jesus</em> · BibleProject</p>
       </div>
 
       <div className="landing-center">
         <Link href={href} className="daybtn" aria-label={label}>
-          {big}
+          <span className="daybtn-dial">{big}</span>
+          <span className="muted small landing-date">{today !== null && raw !== null && raw >= 1 && raw <= TOTAL_DAYS ? formatDate(dateForDay(startDate, today)) : " "}</span>
           <span className="daybtn-sub">{sub}</span>
         </Link>
-        <p className="muted small landing-date">{today !== null && raw !== null && raw >= 1 && raw <= TOTAL_DAYS ? formatDate(dateForDay(startDate, today)) : " "}</p>
       </div>
 
       <div className="daystrip" ref={strip} aria-label="All plan days">

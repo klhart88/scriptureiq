@@ -36,7 +36,9 @@ export default function CalendarGrid({ startDate, completed, groups }: { startDa
             {g.days.map((d) => (
               <Link key={d} href={`/day/${d}`}
                 className={[done.has(d) ? "done" : "", d === today ? "today" : "", missed.includes(d) ? "missed" : ""].join(" ")}
-                title={startDate ? formatDate(dateForDay(startDate, d)) : undefined}>
+                title={startDate ? formatDate(dateForDay(startDate, d)) : undefined}
+                aria-current={d === today ? "date" : undefined}
+                aria-label={`Day ${d}${done.has(d) ? ", completed" : missed.includes(d) ? ", not yet read" : ""}${d === today ? ", today" : ""}`}>
                 {d}
               </Link>
             ))}

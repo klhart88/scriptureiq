@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -18,24 +19,31 @@ const ITEMS = [
   { href: "/today", icon: "today", short: "Today", full: "Today", match: ["/today", "/day"] },
   { href: "/notes", icon: "notes", short: "Reflections", full: "Reflections", match: ["/notes"] },
   { href: "/groups", icon: "discuss", short: "Discuss", full: "Discuss It", match: ["/groups", "/join"] },
-  { href: "/retrospective", icon: "aggregate", short: "Retrospective", full: "Retrospective", match: ["/retrospective", "/aggregate"] },
+  { href: "/retrospective", icon: "aggregate", short: "Insights", full: "Insights", match: ["/retrospective", "/aggregate"] },
   { href: "/calendar", icon: "calendar", short: "Calendar", full: "Calendar", match: ["/calendar"] },
   { href: "/settings", icon: "settings", short: "Settings", full: "Settings", match: ["/settings"] },
 ];
 
 export default function Nav() {
   const path = usePathname();
-  return (
-    <nav className="nav" aria-label="Main">
-      {ITEMS.map((i) => (
-        <Link key={i.href} href={i.href} aria-current={i.match.some((m) => path.startsWith(m)) ? "page" : undefined} aria-label={i.full}>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            {ICONS[i.icon]}
-          </svg>
-          <span className="lbl-short">{i.short}</span>
-          <span className="lbl-full">{i.full}</span>
-        </Link>
-      ))}
-    </nav>
+  // The menu remembers the page it was opened on, so any navigation (links, Back, Forward) closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === path;
+  const setOpen = (v: boolean) => setOpenOn(v ? path : null);
+  useEffect(() => { const close = (e: KeyboardEvent) => { if (e.key === "Escape") setOpenOn(null); }; window.addEventListener("keydown", close); return () => window.removeEventListener("keydown", close); }, []);
+  const active = (i: typeof ITEMS[number]) => i.match.some((m) => path.startsWith(m));
+  const link = (i: typeof ITEMS[number]) => (
+    <Link key={i.href} href={i.href} onClick={() => setOpen(false)} aria-current={active(i) ? "page" : undefined} aria-label={i.full}>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{ICONS[i.icon]}</svg>
+      <span className="lbl-short">{i.short}</span><span className="lbl-full">{i.full}</span>
+    </Link>
   );
+  return <nav className="nav" aria-label="Main" data-open={open}>
+    <div className="nav-primary">{ITEMS.slice(0,3).map(link)}
+      <button type="button" className={`nav-more${ITEMS.slice(3).some(active) ? " is-current" : ""}`} aria-expanded={open} aria-controls="nav-secondary" onClick={() => setOpen(!open)}>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 15 6-6 6 6"/></svg>{open ? "Less" : "More"}
+      </button>
+    </div>
+    <div className="nav-secondary" id="nav-secondary">{ITEMS.slice(3).map(link)}</div>
+  </nav>;
 }

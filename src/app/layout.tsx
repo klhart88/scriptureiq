@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/montserrat";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,7 +18,17 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <div className="siq-launch" aria-hidden="true">
+          <div className="siq-launch-inner">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/icons/icon.svg" alt="" width={64} height={64} />
+            <div className="siq-launch-word">Scripture<span>IQ</span></div>
+            <p>Know Him More</p>
+          </div>
+        </div>
+        {children}
+      </body>
     </html>
   );
 }
