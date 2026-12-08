@@ -19,11 +19,18 @@ test("Edge Natural and Apple Enhanced voices count as natural", () => {
   assert.equal(voices.length, 2);
 });
 
-test("a device with no natural voices still gets the best three, without novelty voices", () => {
-  const { voices, allNatural } = offeredVoices([v("Samantha", "en-US"), v("Daniel", "en-GB"), v("Boing", "en-US"), v("Fred", "en-US"), v("Karen", "en-AU"), v("Bubbles", "en-US")]);
+test("a device with no natural voices gets every usable English voice, best first, without novelty voices", () => {
+  const { voices, allNatural } = offeredVoices([v("Samantha", "en-US"), v("Daniel", "en-GB"), v("Boing", "en-US"), v("Fred", "en-US"), v("Karen", "en-AU"), v("Bubbles", "en-US"), v("Moira", "en-IE")]);
   assert.equal(allNatural, false);
-  assert.equal(voices.length, 3);
-  assert.ok(!voices.some((x) => /boing|bubbles/i.test(x.name)));
+  assert.equal(voices[0].name, "Samantha");
+  assert.deepEqual(voices.map((x) => x.name).sort(), ["Daniel", "Fred", "Karen", "Moira", "Samantha"]);
+});
+
+test("voices with the same name are listed once (iPhone reports Samantha twice)", () => {
+  const twin = [{ name: "Samantha", lang: "en-US", voiceURI: "com.apple.voice.compact.en-US.Samantha", default: true, localService: true },
+    { name: "Samantha", lang: "en-US", voiceURI: "com.apple.speech.synthesis.voice.samantha", default: false, localService: true },
+    { name: "Daniel", lang: "en-GB", voiceURI: "com.apple.voice.compact.en-GB.Daniel", default: false, localService: true }] as SpeechSynthesisVoice[];
+  assert.deepEqual(offeredVoices(twin).voices.map((x) => x.name), ["Samantha", "Daniel"]);
 });
 
 test("a saved voice that is no longer offered falls back to the best one", () => {

@@ -48,13 +48,16 @@ export function englishVoices(all: SpeechSynthesisVoice[]) {
 }
 
 /**
- * The voices worth offering: the natural-sounding ones. If a device has none, the three best of what
- * it does have, so read-aloud still works.
+ * The voices worth offering: the natural-sounding ones. If a device has none (Safari, iPhone, often
+ * Firefox), every usable English voice, best first, without novelty voices. Duplicate names are listed once.
  */
 export function offeredVoices(all: SpeechSynthesisVoice[]) {
   const en = englishVoices(all);
   const natural = en.filter(isNatural);
-  return { voices: natural.length ? natural : en.filter((v) => voiceScore(v) > -20).slice(0, 3), allNatural: natural.length > 0 };
+  const list = natural.length ? natural : en.filter((v) => voiceScore(v) > -10);
+  const seen = new Set<string>();
+  const voices = list.filter((v) => { const k = voiceLabel(v); if (seen.has(k)) return false; seen.add(k); return true; });
+  return { voices, allNatural: natural.length > 0 };
 }
 
 /** The saved voice if it's on this device, otherwise the most natural English voice available. */

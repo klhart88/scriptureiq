@@ -57,7 +57,7 @@ export default function VoiceSettings() {
       <button type="button" className="btn secondary" onClick={preview} disabled={!current}>▶ Preview</button>
       {!allNatural && (
         <p className="small muted" style={{ marginTop: ".75rem", marginBottom: 0 }}>
-          This device has no natural-sounding voices yet, so the best available are listed. On a Mac or iPhone, download one in Settings → Accessibility → Read &amp; Speak → Voices (choose an &ldquo;Enhanced&rdquo; or &ldquo;Premium&rdquo; English voice; before iOS 26 this was called Spoken Content). On a computer, Chrome includes Google voices and Microsoft Edge includes &ldquo;Natural&rdquo; voices.
+          This browser doesn&rsquo;t offer natural-sounding voices, so its built-in voices are listed. On iPhone and iPad (every browser) and in Safari, Apple lets web apps use only the built-in voices; voices downloaded in Settings can&rsquo;t be used here. For the most natural read-aloud on a computer, open ScriptureIQ in Chrome (Google voices) or Microsoft Edge (Natural voices).
         </p>
       )}
     </section>
